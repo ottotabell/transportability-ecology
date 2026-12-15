@@ -2,9 +2,9 @@ library(MASS)
 library(tidyverse)
 
 # Labels for the methods
-method_labels <- c("Source population model",
-                   "Transported model",
-                   "Target population model")
+method_labels <- c("Source-only",
+                   "Transported",
+                   "Target-only")
 
 method_colors <- setNames(c("#F8766D", "#00BA38", "#619CFF"), method_labels)
 
@@ -89,7 +89,8 @@ plot_bootstrap_comparison_seasonal <- function(df_list, canopy_values,
   long_boots <- long_boots %>%
     mutate(canopy = factor(canopy_lookup[x], levels = paste0(canopy_values, "%")))
   
-  # Whisker-based y-limits
+  # Whisker-based y-limits (unchanged; still pooled across all panels
+  # so every facet shares one y-axis and boxes stay comparable)
   whisker_limits <- long_boots %>%
     group_by(season, bootstrap, canopy) %>%
     summarise(

@@ -127,7 +127,7 @@ frontdoor_effect <- function(canopy, season, data_fit, data_pred = NULL) {
   p <- numeric(length(canopy))
   
   data_matrix <- data_pred
-
+  
   samples <- data.frame(data_matrix)
   samples$season <- season
   
@@ -222,11 +222,14 @@ true_values <- data.frame(
   true_val = c(6.47, 5.58, 6.78, 7.38)
 )
 
-p1 <- ggplot(results_long, aes(y = estimate, fill = method)) +
-  geom_boxplot(outlier.shape = NA, position = position_dodge(width = 0.8), width = 0.7) +
+method_letters <- paste0(letters[seq_along(method_labels)], ")")
+
+p1 <- ggplot(results_long, aes(x = method, y = estimate, fill = method)) +
+  geom_boxplot(outlier.shape = NA, width = 0.7) +
   geom_hline(data = true_values, aes(yintercept = true_val),
              linetype = "dashed", color = "red", linewidth = 1) +
   scale_fill_manual(values = method_colors, breaks = method_labels) +
+  scale_x_discrete(limits = method_labels, labels = method_letters) +
   facet_wrap(~ season, nrow = 2) +
   theme_bw() +
   theme(
@@ -234,13 +237,14 @@ p1 <- ggplot(results_long, aes(y = estimate, fill = method)) +
     legend.title = element_blank(),
     legend.text = element_text(size = 9),
     strip.background = element_rect(fill = "gray90"),
-    axis.text.x = element_blank(),
+    axis.text.x = element_text(size = 11),
     axis.ticks.x = element_blank(),
     axis.title = element_text(size = 13),
     panel.spacing = unit(0.4, "lines")
   ) +
   guides(fill = guide_legend(nrow = 1, byrow = TRUE)) +
   labs(
+    x = NULL,
     y = "Estimated Dissolved Oxygen (mg/L)"
   )
 
